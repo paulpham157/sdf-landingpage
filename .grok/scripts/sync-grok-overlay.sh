@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # Sync allowlisted skills/agents/workflows from ~/.grok into this project .grok/.
-# Usage (from repo root or anywhere):
+# Usage:
 #   ./.grok/scripts/sync-grok-overlay.sh
 #   GROK_HOME=~/.grok ./.grok/scripts/sync-grok-overlay.sh
+#
+# Manifest sections:
+#   [skills]       — copy from $GROK_HOME/skills/<name>
+#   [skills.local] — keep in-repo (symlink/stub); never overwrite from home; never prune
+#   [agents]       — copy files from $GROK_HOME/agents/
+#   [workflows]    — copy from $GROK_HOME/workflows/
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -17,6 +23,7 @@ die() { echo "error: $*" >&2; exit 1; }
 
 section=""
 skills=()
+skills_local=()
 agents=()
 workflows=()
 
@@ -26,12 +33,14 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   [[ -z "$line" ]] && continue
   case "$line" in
     \[skills\]) section=skills; continue ;;
+    \[skills.local\]) section=skills_local; continue ;;
     \[agents\]) section=agents; continue ;;
     \[workflows\]) section=workflows; continue ;;
     \[*\]) section=""; continue ;;
   esac
   case "$section" in
     skills) skills+=("$line") ;;
+    skills_local) skills_local+=("$line") ;;
     agents) agents+=("$line") ;;
     workflows) workflows+=("$line") ;;
   esac
@@ -61,18 +70,34 @@ sync_file() {
   echo "ok: $label → ${dest#"$ROOT"/}"
 }
 
+is_local() {
+  local name="$1" n
+  for n in "${skills_local[@]+"${skills_local[@]}"}"; do
+    [[ "$name" == "$n" ]] && return 0
+  done
+  return 1
+}
+
 echo "GROK_HOME=$GROK_HOME"
 echo "overlay=$OVERLAY"
 
-for name in "${skills[@]}"; do
+for name in "${skills[@]+"${skills[@]}"}"; do
   sync_dir "$GROK_HOME/skills/$name" "$OVERLAY/skills/$name" "skill $name"
 done
 
-for name in "${agents[@]}"; do
+for name in "${skills_local[@]+"${skills_local[@]}"}"; do
+  if [[ -e "$OVERLAY/skills/$name" ]]; then
+    echo "ok: skills.local keep $name"
+  else
+    echo "warn: skills.local missing .grok/skills/$name (create symlink/stub in-repo)" >&2
+  fi
+done
+
+for name in "${agents[@]+"${agents[@]}"}"; do
   sync_file "$GROK_HOME/agents/$name" "$OVERLAY/agents/$name" "agent $name"
 done
 
-for name in "${workflows[@]}"; do
+for name in "${workflows[@]+"${workflows[@]}"}"; do
   if [[ -f "$GROK_HOME/workflows/$name" ]]; then
     sync_file "$GROK_HOME/workflows/$name" "$OVERLAY/workflows/$name" "workflow $name"
   elif [[ -d "$GROK_HOME/workflows/$name" ]]; then
@@ -82,10 +107,14 @@ for name in "${workflows[@]}"; do
   fi
 done
 
+# Prune host-synced skills not in allowlist; never prune skills.local
 if [[ ${#skills[@]} -gt 0 ]]; then
   for existing in "$OVERLAY/skills"/*; do
     [[ -e "$existing" ]] || continue
     base="$(basename "$existing")"
+    if is_local "$base"; then
+      continue
+    fi
     keep=0
     for name in "${skills[@]}"; do
       [[ "$base" == "$name" ]] && keep=1 && break
@@ -97,5 +126,5 @@ if [[ ${#skills[@]} -gt 0 ]]; then
   done
 fi
 
-echo "done: skills=${#skills[@]} agents=${#agents[@]} workflows=${#workflows[@]}"
+echo "done: skills=${#skills[@]} local=${#skills_local[@]} agents=${#agents[@]} workflows=${#workflows[@]}"
 echo "note: config.toml / lsp.json / README.md are not overwritten by sync"
