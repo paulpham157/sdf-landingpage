@@ -63,3 +63,10 @@ The contact address is `email` in [`src/data/site.ts`](src/data/site.ts) (`desig
 ## Stack
 
 [Astro](https://astro.build/) 7 builds static HTML. [`.github/workflows/build.yml`](.github/workflows/build.yml) installs, tests, builds, and runs the checks on pull requests and on pushes to `main`. It does not deploy. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs the same tests before it builds and publishes the site with `npm run deploy`.
+
+## Agent workflow
+
+Matt → pstack feature flow, shared `.grok/` pack, and optional E2B: see
+[`docs/agent-workflow.md`](docs/agent-workflow.md) and [`AGENTS.md`](AGENTS.md).
+Trust the repo so project skills (`poteto-mode`, `ship`, …) load. Maintainers sync
+from host `~/.grok` with `./.grok/scripts/sync-grok-overlay.sh`.

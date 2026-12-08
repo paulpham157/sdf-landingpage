@@ -1,0 +1,17 @@
+# Shared team pack: skills/agents/workflows via overlay.manifest (see README.md).
+# No secrets here. Personal MCP/models stay in user ~/.grok.
+# LSP: typescript only. .astro files get no LSP until astro-ls is installed (see README.md).
+
+[permission]
+# Production publish and Pages project creation are human-only (AGENTS.md).
+deny = [
+  "Bash(*wrangler*pages project create*)",
+  "Bash(npm run deploy*)",
+  "Bash(*scripts/deploy.mjs*)",
+  "Bash(*wrangler*pages deploy)",
+  "Bash(*wrangler*pages deploy *)",
+]
+# Any other wrangler call touches the Cloudflare account.
+ask = [
+  "Bash(*wrangler*)",
+]

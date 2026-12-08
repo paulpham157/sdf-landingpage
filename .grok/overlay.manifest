@@ -1,0 +1,46 @@
+# sdf-landingpage Grok overlay allowlist.
+# Sync from host ~/.grok via: .grok/scripts/sync-grok-overlay.sh
+# Source of truth for content: ~/.grok (pilot convention 2026-12-09).
+# Do not list secrets, auth, bin, mcp.json, or machine-local hooks.
+
+[skills]
+# Feature pipeline (Matt → pstack) — every SDF product repo
+poteto-mode
+ship
+grill-me
+grill-with-docs
+grilling
+to-spec
+blast-radius
+no-comments
+unslop
+interrogate
+pr
+debugging
+pstack-tdd
+pstack-teach
+setup-pstack
+codebase-design
+prototype
+ask-matt
+correct
+figure-it-out
+writing-for-agents
+
+# Landing stack (Astro 7 + Cloudflare Pages + CI)
+cloudflare
+frameworks-on-cloudflare
+cf-cli
+wrangler
+web-perf
+github
+github-actions-templates
+firecrawl-seo-audit
+firecrawl-qa
+
+[agents]
+poteto-agent.md
+comment-sicko.md
+
+[workflows]
+implement-spec.js
