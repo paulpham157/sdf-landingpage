@@ -43,3 +43,13 @@ Full runbook: [`docs/agent-workflow.md`](docs/agent-workflow.md).
 - Optional E2B: Linux grok + Mac 9router via `orca-e2b-grok` nine-tunnel; project `.grok`
   is enough for ship/poteto (no host `upload-bgb` skills). Never put Cloudflare tokens in guest.
 - No secrets or MCP tokens in `.grok/`.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub issues via `gh` (repo is public). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.

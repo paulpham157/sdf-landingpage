@@ -27,6 +27,17 @@ correct
 figure-it-out
 writing-for-agents
 
+# pstack proof, parallel checks, catch-up (arena stays retired)
+swarm
+sharpen
+ketchup
+ketchup-video
+bro
+create-verification-skill
+maintain-verification-skill
+create-formal-verification-skill
+maintain-formal-verification-skill
+
 # Landing stack (Astro 7 + Cloudflare Pages + CI)
 cloudflare
 frameworks-on-cloudflare
@@ -37,6 +48,10 @@ github
 github-actions-templates
 firecrawl-seo-audit
 firecrawl-qa
+
+[skills.local]
+# Repo-owned; never copied from ~/.grok, never pruned.
+verify-sdf-landingpage
 
 [agents]
 poteto-agent.md
