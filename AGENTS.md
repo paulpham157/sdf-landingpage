@@ -42,7 +42,7 @@ Feature work is `/ship` in this repo. Deploy stays human.
 
 ### Issue tracker
 
-GitHub issues via `gh` (repo is public). See `docs/agents/issue-tracker.md`.
+GitHub issues via `gh` (repo is public). See `docs/agents/issue-tracker.md`. A pull request is `PR#123`. An issue is `ticket 123` (`/ship ticket 123`).
 
 ### Domain docs
 
