@@ -49,6 +49,10 @@ github-actions-templates
 firecrawl-seo-audit
 firecrawl-qa
 
+[skills.local]
+# Repo-owned; never copied from ~/.grok, never pruned.
+verify-sdf-landingpage
+
 [agents]
 poteto-agent.md
 comment-sicko.md
