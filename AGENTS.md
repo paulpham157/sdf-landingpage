@@ -33,16 +33,10 @@ Blog posts: `src/content/blog/` (frontmatter `title`, `date`, `summary`;
 `draft: true` excludes from build). PR CI: `.github/workflows/build.yml`.
 Publish: `.github/workflows/deploy.yml`.
 
-## Agent workflow
+## Grok overlay
 
-Full runbook: [`docs/agent-workflow.md`](docs/agent-workflow.md).
-
-- Feature ship: `/ship` (grill → SPEC → poteto → clean → PR). Deploy stays human.
-- Shared pack: `.grok/` (skills/agents/workflows + deploy denies). Trust this folder.
-- Maintainers: `./.grok/scripts/sync-grok-overlay.sh` (allowlist `.grok/overlay.manifest`).
-- Optional E2B: Linux grok + Mac 9router via `orca-e2b-grok` nine-tunnel; project `.grok`
-  is enough for ship/poteto (no host `upload-bgb` skills). Never put Cloudflare tokens in guest.
-- No secrets or MCP tokens in `.grok/`.
+Shared pack in `.grok/` (see `.grok/README.md`). Sync: `./.grok/scripts/sync-grok-overlay.sh`.
+Feature work is `/ship` in this repo. Deploy stays human.
 
 ## Agent skills
 

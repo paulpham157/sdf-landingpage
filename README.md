@@ -66,7 +66,6 @@ The contact address is `email` in [`src/data/site.ts`](src/data/site.ts) (`desig
 
 ## Agent workflow
 
-Matt → pstack feature flow, shared `.grok/` pack, and optional E2B: see
-[`docs/agent-workflow.md`](docs/agent-workflow.md) and [`AGENTS.md`](AGENTS.md).
-Trust the repo so project skills (`poteto-mode`, `ship`, …) load. Maintainers sync
-from host `~/.grok` with `./.grok/scripts/sync-grok-overlay.sh`.
+Feature work is `/ship` in this repo. See [`AGENTS.md`](AGENTS.md). Trust the
+folder so project skills (`poteto-mode`, `ship`, …) load. Maintainers refresh
+the pack with `./.grok/scripts/sync-grok-overlay.sh`.
