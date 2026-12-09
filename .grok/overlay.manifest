@@ -1,10 +1,8 @@
-# sdf-landingpage Grok overlay allowlist.
-# Sync from host ~/.grok via: .grok/scripts/sync-grok-overlay.sh
-# Source of truth for content: ~/.grok (pilot convention 2026-12-09).
-# Do not list secrets, auth, bin, mcp.json, or machine-local hooks.
+# sdf-landingpage Grok overlay allowlist. Sync: ./.grok/scripts/sync-grok-overlay.sh
+# Source: ~/.grok. No secrets/auth/bin/token MCP/hooks.
 
 [skills]
-# Feature pipeline (Matt → pstack) — every SDF product repo
+# Feature pipeline (Matt → pstack)
 poteto-mode
 ship
 grill-me
