@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const dist = join(root, "dist");
@@ -547,20 +547,79 @@ try {
   failures.push("Missing favicon.ico");
 }
 if (faviconIco) {
-  assert(
+  const ico =
     faviconIco.length > 6 &&
-      faviconIco[0] === 0 &&
-      faviconIco[1] === 0 &&
-      faviconIco[2] === 1 &&
-      faviconIco[3] === 0 &&
-      faviconIco.readUInt16LE(4) >= 1,
-    "favicon.ico is not an ICO image",
-  );
+    faviconIco[0] === 0 &&
+    faviconIco[1] === 0 &&
+    faviconIco[2] === 1 &&
+    faviconIco[3] === 0;
+  assert(ico && faviconIco.readUInt16LE(4) >= 1, "favicon.ico is not an ICO image");
   assert(
     !faviconIco.subarray(0, 15).toString("latin1").toLowerCase().startsWith("<!doctype") &&
       !faviconIco.subarray(0, 5).toString("latin1").toLowerCase().startsWith("<html"),
     "favicon.ico is the HTML 404 page",
   );
+  if (ico) {
+    const count = faviconIco.readUInt16LE(4);
+    const frames = [];
+    for (let i = 0; i < count; i += 1) {
+      const entry = 6 + i * 16;
+      if (entry + 1 >= faviconIco.length) break;
+      const width = faviconIco[entry] === 0 ? 256 : faviconIco[entry];
+      const height = faviconIco[entry + 1] === 0 ? 256 : faviconIco[entry + 1];
+      frames.push(`${width}x${height}`);
+    }
+    assert(
+      frames.join(",") === "16x16,32x32,48x48",
+      `favicon.ico has frames ${frames.join(", ") || "none"}, expected 16x16, 32x32, 48x48`,
+    );
+  }
+}
+
+const markStroke = "M113.7 33.7";
+const markNodes = [
+  'cx="194.3" cy="85.7"',
+  'cx="128.0" cy="152.0"',
+  'cx="158.0" cy="206.0"',
+  'cx="98.0" cy="206.0"',
+];
+
+function markNodeFailures(text, label) {
+  if (!text.includes(markStroke)) return;
+  for (const node of markNodes) {
+    assert(text.includes(node), `${label} is missing the mark node ${node}`);
+  }
+}
+
+for (const dir of ["design", "public", "src"]) {
+  for (const file of walk(join(root, dir))) {
+    const bytes = readFileSync(file);
+    if (bytes.includes(0)) continue;
+    markNodeFailures(bytes.toString("utf8"), relative(root, file));
+  }
+}
+
+function readSource(relativePath) {
+  try {
+    return readFileSync(join(root, relativePath));
+  } catch {
+    failures.push(`Missing ${relativePath}`);
+    return null;
+  }
+}
+
+const designLogo = readSource("design/logo.svg");
+const publicLogo = readSource("public/logo.svg");
+if (designLogo && publicLogo) {
+  assert(designLogo.equals(publicLogo), "design/logo.svg and public/logo.svg are not byte-identical");
+}
+
+for (const asset of ["logo.svg", "favicon.svg"]) {
+  try {
+    markNodeFailures(readFileSync(join(dist, asset), "utf8"), `dist/${asset}`);
+  } catch {
+    failures.push(`Missing dist/${asset}`);
+  }
 }
 
 const jsonLdProbe = "JSONLD_ESCAPE_PROBE";
