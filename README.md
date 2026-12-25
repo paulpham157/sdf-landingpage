@@ -39,8 +39,6 @@ Do not run `pages project create` from an agent session. Wrangler 4.158.0 can cr
 
 The workflow needs two repository secrets, added under Settings → Secrets and variables → Actions. `CLOUDFLARE_API_TOKEN` is an account API token with Cloudflare Pages: Edit. `CLOUDFLARE_ACCOUNT_ID` is the account id. They are passed only to the secret check and to `npm run deploy`. If either secret is missing on `main`, the check names it, says where to add it, and fails the production job. On any other branch it emits a notice and skips the preview. Secret values are not printed.
 
-Push lên `main` là bản production. Push lên nhánh khác là bản xem trước (alias của nhánh). `workflow_dispatch` chạy nhánh được chọn. Workflow cần `CLOUDFLARE_API_TOKEN` (quyền Cloudflare Pages: Edit) và `CLOUDFLARE_ACCOUNT_ID`. Thiếu secret trên `main` thì job lỗi; trên nhánh khác thì ghi notice và bỏ qua. Không cần file `.env`.
-
 Attach the custom domain in the Cloudflare dashboard. Response headers are in [`public/_headers`](public/_headers).
 
 ## Routes
