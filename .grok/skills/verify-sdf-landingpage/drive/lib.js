@@ -61,6 +61,21 @@ async function urlOf(page) {
   return page.url();
 }
 
+// Reads DOM state over CDP without running script in the page.
+async function outerHtml(page, selector) {
+  const doc = await page.cdp("DOM.getDocument", JSON.stringify({ depth: 0 }));
+  const found = await page.cdp(
+    "DOM.querySelectorAll",
+    JSON.stringify({ nodeId: doc.root.nodeId, selector }),
+  );
+  const out = [];
+  for (const nodeId of found.nodeIds) {
+    const { outerHTML } = await page.cdp("DOM.getOuterHTML", JSON.stringify({ nodeId }));
+    out.push(outerHTML);
+  }
+  return out;
+}
+
 async function readMarkdown(page, selector) {
   const opts = selector ? { page, selector } : { page };
   const md = await neo.readMarkdown(opts);
