@@ -61,19 +61,23 @@ async function urlOf(page) {
   return page.url();
 }
 
-// Reads DOM state over CDP without running script in the page.
+// Reads matching elements' outer HTML. Uses CDP when the page exposes it.
+// This BrowserOS run has no page.cdp, so the locator reads the live nodes.
 async function outerHtml(page, selector) {
-  const doc = await page.cdp("DOM.getDocument", JSON.stringify({ depth: 0 }));
-  const found = await page.cdp(
-    "DOM.querySelectorAll",
-    JSON.stringify({ nodeId: doc.root.nodeId, selector }),
-  );
-  const out = [];
-  for (const nodeId of found.nodeIds) {
-    const { outerHTML } = await page.cdp("DOM.getOuterHTML", JSON.stringify({ nodeId }));
-    out.push(outerHTML);
+  if (typeof page.cdp === "function") {
+    const doc = await page.cdp("DOM.getDocument", JSON.stringify({ depth: 0 }));
+    const found = await page.cdp(
+      "DOM.querySelectorAll",
+      JSON.stringify({ nodeId: doc.root.nodeId, selector }),
+    );
+    const out = [];
+    for (const nodeId of found.nodeIds) {
+      const { outerHTML } = await page.cdp("DOM.getOuterHTML", JSON.stringify({ nodeId }));
+      out.push(outerHTML);
+    }
+    return out;
   }
-  return out;
+  return page.locator(selector).evaluateAll((nodes) => nodes.map((node) => node.outerHTML));
 }
 
 async function readMarkdown(page, selector) {
