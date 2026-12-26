@@ -58,11 +58,13 @@ The harness is the BrowserOS neo MCP server `browseros-neo`, tool `run`: async J
 5. Read the return value: `verdict` (`PASS` or `FAIL`), `failed` (check ids), and `checks[]` with `id`, `ok`, `detail`. The tool output ends with `[Saved output: <outputId>]`.
 6. Collect it: `control.sh collect <outputId> blog`.
 
-Drive scripts that exist today: `drive/blog.js`, proven. Every other feature in `features/` has a recipe only. To prove one, write `drive/<feature>.js` from its recipe using the `drive/lib.js` helpers, then run it the same way.
+Drive scripts that exist today: `drive/blog.js`, `drive/get-started.js`, and `drive/pricing.js`. Every other feature in `features/` has a recipe only. To prove one, write `drive/<feature>.js` from its recipe using the `drive/lib.js` helpers, then run it the same way.
+
+Current BrowserOS neo `run` exposes Playwright `page` methods and `neo`. `drive/lib.js` reads the tree with `page.ariaSnapshot()`, clicks a fresh `[ref=eN]` through `page.getByRef`, reads copy with `neo.readMarkdown`, and opens a task tab with `neo.createTask`.
 
 Writing a drive script:
 
-- Click by role and accessible name inside a named landmark from `page.snapshot({ mode: "interactive" })`: `await clickIn(page, 'navigation "Primary"', "link", "Blog")`. Refs like `e12` change after every navigation; never hard-code them. Landmarks: `banner`, `navigation "Primary"` (viewport 1041 px or wider), `DisclosureTriangle "Menu"` and `navigation "Menu"` (1040 px or narrower), `navigation "Breadcrumb"` (every page except home and 404), `main`, `contentinfo` holding `navigation "Footer"`.
+- Click by role and accessible name inside a named landmark from `page.ariaSnapshot()`: `await clickIn(page, 'navigation "Primary"', "link", "Blog")`. Refs like `e12` or `f3e12` change after every navigation; never hard-code them. Landmarks: `banner`, `navigation "Primary"` (viewport 1041 px or wider), `DisclosureTriangle "Menu"` and `navigation "Menu"` (1040 px or narrower), `navigation "Breadcrumb"` (every page except home and 404), `main`, `contentinfo` holding `navigation "Footer"`.
 - For the narrow layout, call `await narrow(page, true)` (CDP device-metrics override, 390×844; pass a third argument for another width), then `await narrow(page, false)` in a `finally`.
 - After a click that navigates, wait for the destination's own text with `page.waitForText(...)` and check `.matched`. Never add a fixed sleep after navigation.
 - Interactive snapshots omit paragraph text, `aria-current`, and checked/focus/validity state. Read text with `page.read()` or `page.grep(regex, { over: "content" })`. Read attributes and live state with `outerHtml(page, selector)`, a CDP DOM query that runs no script in the page, e.g. `'[aria-current="page"]'`, `'input[name="plan"]:checked'`, `':focus'`, `'#partner-form :invalid'`. Do not use `evaluateInPage`; it runs inside the page.

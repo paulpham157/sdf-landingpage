@@ -1,6 +1,6 @@
 # Get started
 
-Get started takes a visitor from a call to action to the homepage install section, `Install it.`, which lists the four commands to run SDF. `How it works` jumps to the first proof section the same way. On the homepage the jump scrolls smoothly and moves keyboard focus to the section.
+Get started takes a visitor from a call to action to the homepage install section, `Install it.`, which lists the commands to run SDF. `How it works` jumps to the first proof section the same way. On the homepage the jump scrolls smoothly and moves keyboard focus to the section.
 
 ## Sub-features
 
@@ -8,7 +8,7 @@ Get started takes a visitor from a call to action to the homepage install sectio
 - `start-hero` does the same from the hero `Get started` link.
 - `start-menu` does the same from `Get started` inside the Menu at 359 px or narrower.
 - `start-cross-page` loads `/#today` from another page's header button.
-- `start-install` shows the four install lines in order.
+- `start-install` shows the install lines in order: `@main`, `sdf start`, `sdf init`, `sdf summary`, `sdf stop`.
 - `start-how` jumps from `How it works` to `#how-it-works` and focuses the section.
 
 ## How to get to it (user POV)
@@ -24,15 +24,16 @@ Get started takes a visitor from a call to action to the homepage install sectio
 Preconditions:
 
 - `control.sh doctor` exits 0.
-- No drive script exists yet. Write `drive/get-started.js` from these bullets and compose it with `control.sh script get-started`.
+- `control.sh script get-started` printed `<RUN>/evidence/get-started/run.js`.
 
-- **Header button.** On `/`, choose the header `Get started`. Script: `await clickIn(page, "banner", "link", "Get started")`. The URL becomes `BASE/#today`, and `await outerHtml(page, ":focus")` starts with `<section class="section band" id="today"`.
-- **Hero link.** Reload `/` and choose the hero link. Script: `await page.goto(BASE + "/")` then `await clickIn(page, "main", "link", "Get started")`. Same URL and focus as the header button.
-- **Menu entry.** Switch to a 340 px layout and choose the Menu's `Get started`. Script: `await narrow(page, true, 340)`, `await page.goto(BASE + "/")`, `await clickIn(page, "banner", "DisclosureTriangle", "Menu")`, `await clickIn(page, 'navigation "Menu"', "link", "Get started")`. Same URL and focus; the Menu closes. Reset with `await narrow(page, false)`.
-- **Cross-page.** From `/pricing`, choose the header `Get started`. Script: `await page.goto(BASE + "/pricing")`, `await clickIn(page, "banner", "link", "Get started")`, `await page.waitForText("Install it.")`. The URL is `BASE/#today`.
-- **Install lines.** Read the section. Script: `await page.read()`. In order, it has `go install github.com/paulpham157/sdf/cmd/sdf@latest`, `sdf serve`, `sdf init claude-code --write`, `sdf summary`, then links `prebuilt archive` (`https://github.com/paulpham157/sdf/releases/tag/v0.1.0`) and `the docs` (`https://docs.softwaredecisionfabric.tech/`).
-- **How it works.** On `/`, choose `How it works`. Script: `await clickIn(page, 'navigation "Primary"', "link", "How it works")`. The URL is `BASE/#how-it-works` and focus starts with `<section class="section band" id="how-it-works"`.
-- **Proof.** Call `shot` after each jump so the screenshot shows `Install it.` or `A checked commit.` at the top, then collect the run.
+- **Run the journey.** Call `run` with the composed script. The return has `verdict: "PASS"` for the install checks. Then run `control.sh collect <outputId> get-started`.
+- **Header button.** On `/`, choose the header `Get started`. Script: `await clickIn(page, "banner", "link", "Get started")`. The URL becomes `BASE/#today`.
+- **Hero link.** Reload `/` and choose the hero link. Script: `await page.goto(BASE + "/")` then `await clickIn(page, "main", "link", "Get started")`. Same URL as the header button.
+- **Menu entry.** Switch to a 340 px layout and choose the Menu's `Get started`. Script: `await narrow(page, true, 340)`, `await page.goto(BASE + "/")`, `await clickIn(page, "banner", "DisclosureTriangle", "Menu")`, `await clickIn(page, 'navigation "Menu"', "link", "Get started")`. Same URL; the Menu closes. Reset with `await narrow(page, false)`. This entry is recipe-only until a drive covers it.
+- **Cross-page.** From `/pricing`, choose the header `Get started`. Script: `await page.goto(BASE + "/pricing")`, `await clickIn(page, "banner", "link", "Get started")`, `await waitForText(page, "Install it.")`. The URL is `BASE/#today`.
+- **Install lines.** Read the section. Script: `await readMarkdown(page, "#today")`. In order, it has `go install github.com/paulpham157/sdf/cmd/sdf@main`, `sdf start`, `sdf init claude-code --write`, `sdf summary`, `sdf stop`, then `On macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve.` and links `prebuilt archive` (`https://github.com/paulpham157/sdf/releases/tag/v0.1.0`) and `the docs` (`https://docs.softwaredecisionfabric.tech/`). It does not say `sdf serve` serves a read-only page, and it does not use `@latest`.
+- **How it works.** On `/`, choose `How it works`. Script: `await clickIn(page, 'navigation "Primary"', "link", "How it works")`. The URL is `BASE/#how-it-works`. This entry is recipe-only until a drive covers it.
+- **Proof.** Call `shot` on the homepage before the jump and again when `Install it.` is in view, then collect the run.
 
 ## Gotchas
 

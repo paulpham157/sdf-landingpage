@@ -1,5 +1,5 @@
 // Shared helpers for BrowserOS neo `run` scripts. control.sh prepends `const BASE = "<url>";`.
-// The run runtime has only `browser`, `console`, and timers: no fetch, no DOM, no Node.
+// The run runtime exposes Playwright `page`, plus `neo`. No fetch, no Node.
 
 const checks = [];
 
@@ -36,7 +36,7 @@ function subtree(text, scope) {
 function refIn(text, scope, role, name) {
   const lines = subtree(text, scope) || [];
   const line = lines.find((l) => sameNode(l, `- ${role} "${name}"`));
-  const m = line && line.match(/\[ref=(e\d+)\]/);
+  const m = line && line.match(/\[ref=([^\]]+)\]/);
   return m ? m[1] : null;
 }
 
@@ -45,47 +45,53 @@ function namesIn(text, scope, role) {
   return (subtree(text, scope) || []).map((l) => l.match(re)).filter(Boolean).map((m) => m[1]);
 }
 
+async function snapshotText(page) {
+  return String(await page.ariaSnapshot());
+}
+
 async function clickIn(page, scope, role, name) {
-  const snap = await page.snapshot({ mode: "interactive" });
-  const ref = refIn(snap.text, scope, role, name);
-  if (!ref) throw new Error(`no ${role} "${name}" under ${scope || "page"} at ${snap.url}`);
-  await page.click(ref);
+  const text = await snapshotText(page);
+  const ref = refIn(text, scope, role, name);
+  if (!ref) throw new Error(`no ${role} "${name}" under ${scope || "page"} at ${page.url()}`);
+  await page.getByRef(ref).click();
   return ref;
 }
 
 async function urlOf(page) {
-  return (await page.snapshot({ mode: "interactive", depth: 1 })).url;
+  return page.url();
 }
 
-// Reads DOM state over CDP without running script in the page.
-async function outerHtml(page, selector) {
-  const doc = await page.cdp("DOM.getDocument", JSON.stringify({ depth: 0 }));
-  const found = await page.cdp(
-    "DOM.querySelectorAll",
-    JSON.stringify({ nodeId: doc.root.nodeId, selector }),
-  );
-  const out = [];
-  for (const nodeId of found.nodeIds) {
-    const { outerHTML } = await page.cdp("DOM.getOuterHTML", JSON.stringify({ nodeId }));
-    out.push(outerHTML);
-  }
-  return out;
+async function readMarkdown(page, selector) {
+  const opts = selector ? { page, selector } : { page };
+  const md = await neo.readMarkdown(opts);
+  return (md && md.markdown) || "";
+}
+
+async function waitForText(page, text) {
+  await page.getByText(text, { exact: false }).first().waitFor();
+  return { matched: true };
+}
+
+async function openDrive(name, url) {
+  const task = await neo.createTask(name);
+  await neo.describeTask({
+    category: "testing-and-qa",
+    summary: `Drive ${name} on the local SDF marketing preview`,
+  });
+  const page = await task.newPage();
+  await page.goto(url);
+  return { task, page };
 }
 
 // At 1040 px or narrower the header swaps the nav bar for the Menu disclosure.
 // At 359 px or narrower the header Get started button moves inside the Menu.
 async function narrow(page, on, width = 390) {
-  if (on) {
-    await page.cdp(
-      "Emulation.setDeviceMetricsOverride",
-      JSON.stringify({ width, height: 844, deviceScaleFactor: 1, mobile: true }),
-    );
-  } else {
-    await page.cdp("Emulation.clearDeviceMetricsOverride", "{}");
-  }
+  if (on) await page.setViewportSize({ width, height: 844 });
+  else await page.setViewportSize({ width: 1235, height: 1329 });
 }
 
 async function shot(page, step, shots) {
-  const s = await page.screenshot({ format: "png" });
-  shots.push({ step, url: await urlOf(page), bytes: s.bytes });
+  const buf = await page.screenshot();
+  shots.push({ step, url: page.url(), bytes: buf.length || buf.byteLength || 0 });
+  return buf;
 }

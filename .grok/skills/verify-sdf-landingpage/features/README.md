@@ -43,8 +43,8 @@ Keep implementation details out of the map. Name only visitor paths, stable hand
 
 - [Blog](./blog.md) covers the post index, opening a post, every way back to the index, and drafts staying unpublished. Drive script `drive/blog.js`, proven.
 - [Site navigation](./site-navigation.md) covers the header bar, the narrow Menu, footer, breadcrumbs, skip link, and the 404 page. Recipe only.
-- [Get started](./get-started.md) covers the `Get started` and `How it works` links that jump to homepage sections. Recipe only.
-- [Pricing](./pricing.md) covers planned tiers, unpublished amounts, the labeled list prices, and the tier calls to action. Recipe only.
+- [Get started](./get-started.md) covers the `Get started` and `How it works` links that jump to homepage sections. Drive script `drive/get-started.js` covers the install lines and the header, hero, and cross-page jumps.
+- [Pricing](./pricing.md) covers planned tiers, unpublished amounts, the labeled list prices, and the tier calls to action. Drive script `drive/pricing.js` covers the install block reached from the header.
 - [Design-partner email draft](./design-partner-draft.md) covers the form, plan preselection, validation, the mailto handoff, and Copy address. Recipe only.
 
 Not mapped yet: the one-pager `Print or save as PDF` button (opens the browser print dialog), the Sample Evidence Report page, and `llms.txt`.

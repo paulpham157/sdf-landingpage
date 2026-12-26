@@ -21,10 +21,11 @@ Pricing tells a visitor that the local collector is free to install today, that 
 Preconditions:
 
 - `control.sh doctor` exits 0.
-- No drive script exists yet. Write `drive/pricing.js` from these bullets and compose it with `control.sh script pricing`.
+- `control.sh script pricing` printed `<RUN>/evidence/pricing/run.js`.
 
-- **Open pricing.** From `/`, choose `Pricing`. Script: `await clickIn(page, 'navigation "Primary"', "link", "Pricing")` and `page.waitForText("Install the local collector. Hosted pricing is planned.")`. The URL is `BASE/pricing`.
-- **Install block.** Read the page. Script: `await page.read()`. It has `go install github.com/paulpham157/sdf/cmd/sdf@latest`, `go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0`, `sdf serve`, `sdf summary`, and a `v0.1.0 prebuilt archives` link.
+- **Run the journey.** Call `run` with the composed script. The return has `verdict: "PASS"` for the install checks. Then run `control.sh collect <outputId> pricing`.
+- **Open pricing.** From `/`, choose `Pricing`. Script: `await clickIn(page, 'navigation "Primary"', "link", "Pricing")` and `waitForText(page, "Install the local collector. Hosted pricing is planned.")`. The URL is `BASE/pricing`.
+- **Install block.** Read the hero. Script: `await readMarkdown(page, ".page-hero")`. In order, it has `go install github.com/paulpham157/sdf/cmd/sdf@main`, `sdf start`, `sdf summary`, `sdf stop`, and `On Windows, run sdf serve.`, plus a `v0.1.0 prebuilt archives` link. The note says `On macOS and Linux, sdf start runs the receiver and sdf stop stops it.` It does not use `@latest` or `@v0.1.0` as the install command, and it does not say `sdf serve` serves a read-only page.
 - **Tiers.** Script: `await page.read()`. It has `Hosted Team`, `Enterprise`, `Planned`, and `Not published`, and no `$` amount next to either tier.
 - **List prices.** Script: `namesIn(snapshot.text, 'region "Coding-agent list prices, for context only"', "link")` and `await page.grep("Not SDF pricing|not SDF prices", { over: "content" })`. Links include `openhands.dev/pricing`, `factory.com/pricing`, `AWS Marketplace`, and both labels are found.
 - **FAQ.** Script: `await page.grep("Why not per seat\\?|Can I self-host\\?", { over: "content" })`. Both questions are found.
