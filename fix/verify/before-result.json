@@ -1,0 +1,31 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "checks": [
+    {
+      "detail": "base homepage uses @latest",
+      "id": "before-home-latest",
+      "ok": true
+    },
+    {
+      "detail": "base homepage shows sdf serve",
+      "id": "before-home-serve",
+      "ok": true
+    },
+    {
+      "detail": "base pricing uses @latest",
+      "id": "before-pricing-latest",
+      "ok": true
+    },
+    {
+      "detail": "base pricing shows sdf serve",
+      "id": "before-pricing-serve",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "homeInstall": "\u00a7 03. Get started\n\n## Install it.\n\n```\ngo install github.com/paulpham157/sdf/cmd/sdf@latest\nsdf serve\nsdf init claude-code --write\nsdf summary\n```\n\nKeep sdf serve running and restart your agent after sdf init. Needs Go 1.26+, or grab a [prebuilt archive](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). Auth is off by default: keep it on localhost. Apache 2.0. Setup: [the docs](https://docs.softwaredecisionfabric.tech/).",
+  "pricingInstall": "Run it today\n\n# Install the local collector. Hosted pricing is planned.\n\nv0.1.0 is free to run on your machine under Apache 2.0. That is the product you can use now. Hosted Team, Enterprise, your VPC, and SSO are a planned roadmap and do not gate the install.\n\n```\ngo install github.com/paulpham157/sdf/cmd/sdf@latest\ngo install github.com/paulpham157/sdf/cmd/sdf@v0.1.0\nsdf serve\nsdf summary\n```\n\n[v0.1.0 prebuilt archives](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). `go install` builds from source and needs Go 1.26 or newer.\n\nPlanned pricing: per workspace and per verified outcome, never per seat.\n\nNeither plan is available yet. Dollar amounts are intentionally unpublished until design partners validate them. The open-source collector is free to run today under Apache 2.0.",
+  "verdict": "PASS",
+  "baseSha": "587d2764c70b6ef5eb12f4cfbc4ce0d6673c4396",
+  "outputId": "dbef7d26-eec5-4b2f-a5ed-3bcf0c116d03"
+}

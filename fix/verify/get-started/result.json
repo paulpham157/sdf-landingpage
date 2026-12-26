@@ -1,0 +1,68 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "checks": [
+    {
+      "detail": "banner Get started -> http://127.0.0.1:4321/#today",
+      "id": "start-header",
+      "ok": true
+    },
+    {
+      "detail": "\u00a7 03. Get started ## Install it. ``` go install github.com/paulpham157/sdf/cmd/sdf@main sdf start sdf init claude-code --write sdf summary sdf stop ``` On macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. Restart your agent after sdf init. Needs Go 1.26+, or grab a [prebuilt archive](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). Auth is off b",
+      "id": "start-install-order",
+      "ok": true
+    },
+    {
+      "detail": "homepage install command is @main",
+      "id": "start-install-command",
+      "ok": true
+    },
+    {
+      "detail": "macOS and Linux start and stop",
+      "id": "start-install-start-stop",
+      "ok": true
+    },
+    {
+      "detail": "Windows visitor is told to run sdf serve",
+      "id": "start-install-windows",
+      "ok": true
+    },
+    {
+      "detail": "install section does not say sdf serve serves a read-only page",
+      "id": "start-install-no-readonly",
+      "ok": true
+    },
+    {
+      "detail": "archive and docs links",
+      "id": "start-install-links",
+      "ok": true
+    },
+    {
+      "detail": "hero Get started -> http://127.0.0.1:4321/#today",
+      "id": "start-hero",
+      "ok": true
+    },
+    {
+      "detail": "pricing Get started -> http://127.0.0.1:4321/#today",
+      "id": "start-cross-page",
+      "ok": true
+    }
+  ],
+  "failed": [],
+  "feature": "get-started",
+  "homeInstall": "\u00a7 03. Get started\n\n## Install it.\n\n```\ngo install github.com/paulpham157/sdf/cmd/sdf@main\nsdf start\nsdf init claude-code --write\nsdf summary\nsdf stop\n```\n\nOn macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. Restart your agent after sdf init. Needs Go 1.26+, or grab a [prebuilt archive](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). Auth is off by default: keep it on localhost. Apache 2.0. Setup: [the docs](https://docs.softwaredecisionfabric.tech/).",
+  "shots": [
+    {
+      "bytes": 336407,
+      "step": "home-before",
+      "url": "http://127.0.0.1:4321/"
+    },
+    {
+      "bytes": 222844,
+      "step": "install-after",
+      "url": "http://127.0.0.1:4321/#today"
+    }
+  ],
+  "verdict": "PASS",
+  "head": "e39e42fe70205a788e869dc47b6124f5c0cad105",
+  "outputId": "d1b42427-082b-4868-a216-115198e2aa13"
+}

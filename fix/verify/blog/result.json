@@ -1,0 +1,104 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "checks": [
+    {
+      "detail": "Primary nav Blog from / -> http://127.0.0.1:4321/blog",
+      "id": "blog-entry-header",
+      "ok": true
+    },
+    {
+      "detail": "<a href=\"/blog\" aria-current=\"page\">Blog</a> | <a href=\"/blog\" aria-current=\"page\">Blog</a> | <span aria-current=\"page\">Blog</span>",
+      "id": "blog-current",
+      "ok": true
+    },
+    {
+      "detail": "Quote the post, then check the work > Task complete is still a claim",
+      "id": "blog-index-order",
+      "ok": true
+    },
+    {
+      "detail": "both posts carry a date and the Sample marker",
+      "id": "blog-index-sample",
+      "ok": true
+    },
+    {
+      "detail": "draft title absent from index",
+      "id": "blog-draft-unlisted",
+      "ok": true
+    },
+    {
+      "detail": "index link -> http://127.0.0.1:4321/blog/task-complete-is-a-claim",
+      "id": "blog-open-post",
+      "ok": true
+    },
+    {
+      "detail": "Overview / Blog / <span aria-current=\"page\">Task complete is still a claim</span>",
+      "id": "blog-post-breadcrumb",
+      "ok": true
+    },
+    {
+      "detail": "All notes -> http://127.0.0.1:4321/blog",
+      "id": "blog-back-all-notes",
+      "ok": true
+    },
+    {
+      "detail": "Breadcrumb Blog from cite-the-source -> http://127.0.0.1:4321/blog",
+      "id": "blog-entry-breadcrumb",
+      "ok": true
+    },
+    {
+      "detail": "Footer Blog from /pricing -> http://127.0.0.1:4321/blog",
+      "id": "blog-entry-footer",
+      "ok": true
+    },
+    {
+      "detail": "390 px Menu > Blog from / -> http://127.0.0.1:4321/blog",
+      "id": "blog-entry-menu",
+      "ok": true
+    },
+    {
+      "detail": "GET /blog/draft-not-published -> 404",
+      "id": "blog-draft-404",
+      "ok": true
+    }
+  ],
+  "crumbHtml": [
+    "<span aria-current=\"page\">Task complete is still a claim</span>"
+  ],
+  "currentHtml": [
+    "<a href=\"/blog\" aria-current=\"page\">Blog</a>",
+    "<a href=\"/blog\" aria-current=\"page\">Blog</a>",
+    "<span aria-current=\"page\">Blog</span>"
+  ],
+  "failed": [],
+  "feature": "blog",
+  "indexPosts": [
+    "Quote the post, then check the work",
+    "Task complete is still a claim"
+  ],
+  "shots": [
+    {
+      "bytes": 236726,
+      "step": "index",
+      "url": "http://127.0.0.1:4321/blog"
+    },
+    {
+      "bytes": 377294,
+      "step": "post",
+      "url": "http://127.0.0.1:4321/blog/task-complete-is-a-claim"
+    },
+    {
+      "bytes": 66692,
+      "step": "index-narrow",
+      "url": "http://127.0.0.1:4321/blog"
+    },
+    {
+      "bytes": 107318,
+      "step": "draft-404",
+      "url": "http://127.0.0.1:4321/blog/draft-not-published"
+    }
+  ],
+  "verdict": "PASS",
+  "head": "e39e42fe70205a788e869dc47b6124f5c0cad105",
+  "outputId": "89730ad0-4d78-4f04-b4f7-6689e8a42110"
+}
