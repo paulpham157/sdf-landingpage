@@ -1,0 +1,13 @@
+{
+  "verdict": "PASS",
+  "baseSha": "587d2764c70b6ef5eb12f4cfbc4ce0d6673c4396",
+  "outputId": "9d641a9f-a126-4cac-9ee6-1c7879e6ee9d",
+  "homeInstall": "go install github.com/paulpham157/sdf/cmd/sdf@latest\nsdf serve\nsdf init claude-code --write\nsdf summary",
+  "pricingInstall": "go install github.com/paulpham157/sdf/cmd/sdf@latest\ngo install github.com/paulpham157/sdf/cmd/sdf@v0.1.0\nsdf serve\nsdf summary",
+  "checks": [
+    { "id": "before-home-latest", "ok": true },
+    { "id": "before-home-serve", "ok": true },
+    { "id": "before-pricing-latest", "ok": true },
+    { "id": "before-pricing-serve", "ok": true }
+  ]
+}

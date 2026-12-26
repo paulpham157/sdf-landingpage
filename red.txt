@@ -1,0 +1,51 @@
+$ node --test tests/install-copy.test.js
+head 955346e1298eb8114872a09b36d92cbd80441338
+✖ homepage install copy leads with sdf start and sdf stop on macOS and Linux (3.280083ms)
+✖ pricing install copy leads with sdf start and sdf stop on macOS and Linux (0.691209ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.723083
+
+✖ failing tests:
+
+test at tests/install-copy.test.js:142:1
+✖ homepage install copy leads with sdf start and sdf stop on macOS and Linux (3.280083ms)
+  AssertionError [ERR_ASSERTION]: Homepage install command must be go install github.com/paulpham157/sdf/cmd/sdf@main
+      at assertInstallCommand (file:///Users/paulpham157/orca/workspaces/sdf-landingpage/e2b-ticket-28/tests/install-copy.test.js:90:10)
+      at TestContext.<anonymous> (file:///Users/paulpham157/orca/workspaces/sdf-landingpage/e2b-ticket-28/tests/install-copy.test.js:144:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Install it.\ngo install github.com/paulpham157/sdf/cmd/sdf@latest\nsdf serve\nsdf init claude-code --write\nsdf summary\nKeep sdf serve running and restart your agent after sdf init. Needs Go 1.26+, or grab a \nprebuilt archive\n. Auth is off by default: keep it on localhost. Apache 2.0. Setup: \nhttps://docs.softwaredecisionfabric.tech/\nthe docs\n.\ngo install github.com/paulpham157/sdf/cmd/sdf@latest',
+    expected: /go install github\.com\/paulpham157\/sdf\/cmd\/sdf@main/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/install-copy.test.js:154:1
+✖ pricing install copy leads with sdf start and sdf stop on macOS and Linux (0.691209ms)
+  AssertionError [ERR_ASSERTION]: Pricing install command must be go install github.com/paulpham157/sdf/cmd/sdf@main
+      at assertInstallCommand (file:///Users/paulpham157/orca/workspaces/sdf-landingpage/e2b-ticket-28/tests/install-copy.test.js:90:10)
+      at TestContext.<anonymous> (file:///Users/paulpham157/orca/workspaces/sdf-landingpage/e2b-ticket-28/tests/install-copy.test.js:156:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'go install github.com/paulpham157/sdf/cmd/sdf@latest\ngo install github.com/paulpham157/sdf/cmd/sdf@v0.1.0\nsdf serve\nsdf summary\nhttps://github.com/paulpham157/sdf/releases/tag/v0.1.0\ngo install\n builds from source and needs Go 1.26 or newer.',
+    expected: /go install github\.com\/paulpham157\/sdf\/cmd\/sdf@main/,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit=1

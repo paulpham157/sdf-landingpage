@@ -1,0 +1,18 @@
+{
+  "verdict": "PASS",
+  "failed": [],
+  "feature": "pricing",
+  "base": "http://127.0.0.1:4321",
+  "head": "7802e49052a350f0595feab6fb86960fa6359374",
+  "outputId": "753b2b5d-0bf6-42b6-bc34-e76338139322",
+  "pricingInstall": "Run it today\n\n# Install the local collector. Hosted pricing is planned.\n\nv0.1.0 is free to run on your machine under Apache 2.0. That is the product you can use now. Hosted Team, Enterprise, your VPC, and SSO are a planned roadmap and do not gate the install.\n\n```\ngo install github.com/paulpham157/sdf/cmd/sdf@main\nsdf start\nsdf summary\nsdf stop\nOn Windows, run sdf serve.\n```\n\n[v0.1.0 prebuilt archives](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). `go install` builds from source and needs Go 1.26 or newer. On macOS and Linux, sdf start runs the receiver and sdf stop stops it.\n\nPlanned pricing: per workspace and per verified outcome, never per seat.\n\nNeither plan is available yet. Dollar amounts are intentionally unpublished until design partners validate them. The open-source collector is free to run today under Apache 2.0.",
+  "checks": [
+    { "id": "pricing-open", "ok": true, "detail": "Primary Pricing -> http://127.0.0.1:4321/pricing" },
+    { "id": "pricing-install-order", "ok": true },
+    { "id": "pricing-install-command", "ok": true },
+    { "id": "pricing-install-start-stop", "ok": true },
+    { "id": "pricing-install-windows", "ok": true },
+    { "id": "pricing-install-no-readonly", "ok": true },
+    { "id": "pricing-install-archive", "ok": true }
+  ]
+}

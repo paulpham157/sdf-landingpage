@@ -1,0 +1,13 @@
+$ node --test tests/install-copy.test.js
+head 7802e49052a350f0595feab6fb86960fa6359374
+✔ homepage install copy leads with sdf start and sdf stop on macOS and Linux (2.043833ms)
+✔ pricing install copy leads with sdf start and sdf stop on macOS and Linux (0.447833ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.000792
+exit=0

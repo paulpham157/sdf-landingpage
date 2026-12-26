@@ -1,0 +1,82 @@
+$ npm run build && npm run check:copy && npm run check:jsonld && npm run test:deploy && npm run test:env-file
+head 7802e49052a350f0595feab6fb86960fa6359374
+npm notice run sdf-landingpage@1.0.0 build
+npm notice run astro build
+16:54:23 [content] Syncing content
+16:54:23 [content] Synced content
+16:54:23 [types] Generated 697ms
+16:54:23 [build] output: "static"
+16:54:23 [build] mode: "static"
+16:54:23 [build] directory: /Users/paulpham157/orca/workspaces/sdf-landingpage/e2b-ticket-28/dist/
+16:54:23 [build] Collecting build info...
+16:54:23 [build] ✓ Completed in 732ms.
+16:54:23 [build] Building static entrypoints...
+16:54:24 [vite] ✓ built in 721ms
+16:54:24 [vite] ✓ built in 54ms
+16:54:24 [build] Rearranging server assets...
+
+ generating static routes 
+16:54:24   ├─ /404.html (+14ms) 
+16:54:24   ├─ /blog/cite-the-source/index.html (+15ms) 
+16:54:24   ├─ /blog/task-complete-is-a-claim/index.html (+8ms) 
+16:54:24   ├─ /blog/index.html (+10ms) 
+16:54:24   ├─ /design-partners/index.html (+3ms) 
+16:54:24   ├─ /llms-full.txt (+4ms) 
+16:54:24   ├─ /llms.txt (+1ms) 
+16:54:24   ├─ /one-pager/index.html (+3ms) 
+16:54:24   ├─ /pricing/index.html (+5ms) 
+16:54:24   ├─ /sample-evidence-report/index.html (+2ms) 
+16:54:24   ├─ /index.html (+3ms) 
+16:54:24 ✓ Completed in 90ms.
+
+ generating optimized images 
+16:54:24 [vite] ✓ built in 13ms
+16:54:25   ▶ /_astro/cite-the-source.BLr-jgYu_Z124DsR.svg (before: 1kB, after: 1kB) (+1.27s) (1/1)
+16:54:25 ✓ Completed in 1.28s.
+
+16:54:25 [build] ✓ Completed in 2.20s.
+16:54:25 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+16:54:25 [build] 9 page(s) built in 2.95s
+16:54:25 [build] Complete!
+npm notice run sdf-landingpage@1.0.0 check:copy
+npm notice run node scripts/check-constraints.mjs
+Constraint checks passed (9 pages).
+npm notice run sdf-landingpage@1.0.0 check:jsonld
+npm notice run node scripts/check-jsonld.mjs
+JSON-LD escape check passed (BaseLayout render).
+npm notice run sdf-landingpage@1.0.0 test:deploy
+npm notice run node --test scripts/deploy.test.mjs
+✔ build failure does not upload (1.300958ms)
+✔ copy check failure does not upload (0.176292ms)
+✔ jsonld check failure does not upload (0.130083ms)
+✔ clean main lists the project and then uploads that Pages project (0.478667ms)
+✔ another branch is passed through and is not rewritten to main (0.115459ms)
+✔ a missing Pages project does not build or deploy (0.489166ms)
+✔ an agent-looking environment still does not deploy when the project is missing (0.467666ms)
+✔ a failed or unreadable project list does not deploy and does not print a token (0.368667ms)
+✔ dirty main and detached HEAD do not list or upload (0.139416ms)
+✔ missing local wrangler does not spawn an upload (0.152625ms)
+✔ project name and check order stay fixed (0.121709ms)
+✔ package pins the local wrangler used by the help check (1.75ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.454083
+npm notice run sdf-landingpage@1.0.0 test:env-file
+npm notice run node --test scripts/env-file.test.mjs
+✔ parser keeps the allowlist and drops other names (0.829375ms)
+✔ shell values win and a missing file leaves the environment unchanged (0.729ms)
+✔ load reads .env from the repo root and does not pass the token on a command line (0.284666ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.780041
+exit=0

@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "failed": [],
+  "feature": "get-started",
+  "base": "http://127.0.0.1:4321",
+  "head": "7802e49052a350f0595feab6fb86960fa6359374",
+  "outputId": "24262f3f-a987-463c-bae5-7313f0c1375b",
+  "homeInstall": "§ 03. Get started\n\n## Install it.\n\n```\ngo install github.com/paulpham157/sdf/cmd/sdf@main\nsdf start\nsdf init claude-code --write\nsdf summary\nsdf stop\n```\n\nOn macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. Restart your agent after sdf init. Needs Go 1.26+, or grab a [prebuilt archive](https://github.com/paulpham157/sdf/releases/tag/v0.1.0). Auth is off by default: keep it on localhost. Apache 2.0. Setup: [the docs](https://docs.softwaredecisionfabric.tech/).",
+  "checks": [
+    { "id": "start-header", "ok": true, "detail": "banner Get started -> http://127.0.0.1:4321/#today" },
+    { "id": "start-install-order", "ok": true },
+    { "id": "start-install-command", "ok": true },
+    { "id": "start-install-start-stop", "ok": true },
+    { "id": "start-install-windows", "ok": true },
+    { "id": "start-install-no-readonly", "ok": true },
+    { "id": "start-install-links", "ok": true },
+    { "id": "start-hero", "ok": true },
+    { "id": "start-cross-page", "ok": true }
+  ]
+}
