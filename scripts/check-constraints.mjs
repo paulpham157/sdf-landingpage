@@ -165,11 +165,15 @@ assert(
   "Home is missing the closing CTA",
 );
 assert(includes(home, "Planned"), "Home must label unshipped steps as Planned");
-assert(includes(home, "go install github.com/paulpham157/sdf/cmd/sdf@latest"), "Home is missing the real install path");
-assert(!includes(home, "sdf@v0.1.0"), "Homepage install must not pin @v0.1.0; that line lives in docs and on pricing");
-assert(includes(home, "sdf serve"), "Home install is missing sdf serve");
+assert(includes(home, "go install github.com/paulpham157/sdf/cmd/sdf@main"), "Home is missing the real install path");
+assert(!includes(home, "go install github.com/paulpham157/sdf/cmd/sdf@latest"), "Home must not use sdf@latest; that tag resolves to v0.1.0");
+assert(!includes(home, "sdf@v0.1.0"), "Homepage install must not pin @v0.1.0");
+assert(includes(home, "sdf start"), "Home install is missing sdf start");
+assert(includes(home, "sdf stop"), "Home install is missing sdf stop");
+assert(includes(home, "On Windows, run sdf serve."), "Home must tell a Windows visitor to run sdf serve");
 assert(includes(home, "sdf init claude-code --write"), "Home install is missing sdf init");
 assert(includes(home, "sdf summary"), "Home install is missing sdf summary");
+assert(!includes(home, "serves a read-only page"), "Home must not say sdf serve serves a read-only page");
 assert(includes(home, "https://github.com/paulpham157/sdf/releases/tag/v0.1.0"), "Home is missing the v0.1.0 release");
 assert(!includes(homeMain, "unless you opt in"), "Opt-in content wording leaves the homepage for the docs");
 assert(
@@ -187,7 +191,7 @@ assert(
 assert(
   includes(
     home,
-    "Keep sdf serve running and restart your agent after sdf init. Needs Go 1.26+, or grab a ",
+    "On macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. Restart your agent after sdf init. Needs Go 1.26+, or grab a ",
   ),
   "Install note drifted",
 );
@@ -270,11 +274,13 @@ assert(
 assert(
   includes(
     onePager,
-    "Run SDF today with v0.1.0, Apache 2.0, on your machine: go install github.com/paulpham157/sdf/cmd/sdf@latest, or go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0. Prebuilt archives: https://github.com/paulpham157/sdf/releases/tag/v0.1.0. Building from source, including go install, needs Go 1.26 or newer.",
+    "Run SDF today with v0.1.0, Apache 2.0, on your machine: go install github.com/paulpham157/sdf/cmd/sdf@main. Prebuilt archives: https://github.com/paulpham157/sdf/releases/tag/v0.1.0. Building from source, including go install, needs Go 1.26 or newer.",
   ),
   "One-pager install copy drifted",
 );
-assert(!includes(onePager, "or pin @v0.1.0"), "One-pager must spell out the pinned go install command");
+assert(!includes(onePager, "go install github.com/paulpham157/sdf/cmd/sdf@latest"), "One-pager must not use sdf@latest");
+assert(!includes(onePager, "or pin @v0.1.0"), "One-pager must spell out the go install command");
+assert(includes(onePager, "On Windows, run sdf serve."), "One-pager must tell a Windows visitor to run sdf serve");
 assert(includes(onePager, "Become a design partner"), "One-pager Ask must keep the design-partner button");
 
 function emailOffBlocks(html) {
@@ -294,20 +300,24 @@ function assertEmailOff(html, label, needle) {
   assert(!html.includes("/cdn-cgi/l/email-protection"), `${label} must not rewrite a protected command`);
 }
 
-assertEmailOff(home, "Home", "go install github.com/paulpham157/sdf/cmd/sdf@latest");
+assertEmailOff(home, "Home", "go install github.com/paulpham157/sdf/cmd/sdf@main");
 assertEmailOff(home, "Home", "sha256:ec48838d…");
 assertEmailOff(home, "Home", "sha256:134a6e62…");
 assertEmailOff(home, "Home", "cost_per_accepted_outcome_usd: unknown (3 sessions have no known outcome)");
 assert(emailOffBlocks(home).length >= 3, "Home must protect the verify block, the cost line, and the install block");
 function assertInstallProtected(html, label) {
-  assertEmailOff(html, label, "go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0");
+  assertEmailOff(html, label, "go install github.com/paulpham157/sdf/cmd/sdf@main");
 }
 
 assertInstallProtected(pricing, "Pricing");
 assertInstallProtected(onePager, "One-pager");
-assertEmailOff(onePager, "One-pager", "go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0");
 assert(!includes(homeMain, "Token counts"), "Token-count wording leaves the homepage");
-assert(includes(pricing, "go install github.com/paulpham157/sdf/cmd/sdf@latest"), "Pricing must lead with the local install");
+assert(includes(pricing, "go install github.com/paulpham157/sdf/cmd/sdf@main"), "Pricing must lead with the local install");
+assert(!includes(pricing, "go install github.com/paulpham157/sdf/cmd/sdf@latest"), "Pricing must not use sdf@latest");
+assert(includes(pricing, "sdf start"), "Pricing install is missing sdf start");
+assert(includes(pricing, "sdf stop"), "Pricing install is missing sdf stop");
+assert(includes(pricing, "On Windows, run sdf serve."), "Pricing must tell a Windows visitor to run sdf serve");
+assert(!includes(pricing, "serves a read-only page"), "Pricing must not say sdf serve serves a read-only page");
 assert(includes(pricing, "https://github.com/paulpham157/sdf/releases/tag/v0.1.0"), "Pricing is missing the v0.1.0 release");
 assert(includes(pricing, "linked GitHub pull request merged"), "Pricing must say accepted means a merged pull request");
 assert(
@@ -435,7 +445,8 @@ const llms = readFileSync(join(dist, "llms.txt"), "utf8");
 const llmsFull = readFileSync(join(dist, "llms-full.txt"), "utf8");
 for (const file of [llms, llmsFull]) {
   assert(file.includes("Cost per Accepted Outcome"), "llms text dropped the metric name");
-  assert(file.includes("go install github.com/paulpham157/sdf/cmd/sdf@latest"), "llms text is missing the install line");
+  assert(file.includes("go install github.com/paulpham157/sdf/cmd/sdf@main"), "llms text is missing the install line");
+  assert(!file.includes("go install github.com/paulpham157/sdf/cmd/sdf@latest"), "llms text must not use sdf@latest");
   assert(file.includes("Hosted Team"), "llms text dropped Hosted Team");
   assert(!file.includes("Hosted Pro"), "llms text renamed the hosted tier");
   assert(file.includes("design-partners@softwaredecisionfabric.tech"), "llms text is missing the contact address");

@@ -84,17 +84,18 @@ export const homeCost = {
   linkUrl: "https://docs.softwaredecisionfabric.tech/outcomes/#pull-requests-and-ci",
 } as const;
 
-/** Homepage install. Pricing still uses `shipsToday`, including the @v0.1.0 pin. */
+/** Homepage install. Pricing uses `shipsToday` for the same @main command. */
 export const homeInstall = {
   heading: "Install it.",
   lines: [
-    "go install github.com/paulpham157/sdf/cmd/sdf@latest",
-    "sdf serve",
+    "go install github.com/paulpham157/sdf/cmd/sdf@main",
+    "sdf start",
     "sdf init claude-code --write",
     "sdf summary",
+    "sdf stop",
   ],
   beforeArchive:
-    "Keep sdf serve running and restart your agent after sdf init. Needs Go 1.26+, or grab a ",
+    "On macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. Restart your agent after sdf init. Needs Go 1.26+, or grab a ",
   archiveLabel: "prebuilt archive",
   beforeDocs: ". Auth is off by default: keep it on localhost. Apache 2.0. Setup: ",
   docsLabel: "the docs",
@@ -270,7 +271,7 @@ export const onePager = {
     },
     {
       title: "Install",
-      body: "Run SDF today with v0.1.0, Apache 2.0, on your machine: go install github.com/paulpham157/sdf/cmd/sdf@latest, or go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0. Prebuilt archives: https://github.com/paulpham157/sdf/releases/tag/v0.1.0. Building from source, including go install, needs Go 1.26 or newer. It listens on localhost and stores data in local SQLite. No outside SaaS is required. Hosted Team, Enterprise, VPC, and SSO are planned and not required to install.",
+      body: "Run SDF today with v0.1.0, Apache 2.0, on your machine: go install github.com/paulpham157/sdf/cmd/sdf@main. Prebuilt archives: https://github.com/paulpham157/sdf/releases/tag/v0.1.0. Building from source, including go install, needs Go 1.26 or newer. On macOS and Linux, sdf start runs the receiver and sdf stop stops it. On Windows, run sdf serve. It listens on localhost and stores data in local SQLite. No outside SaaS is required. Hosted Team, Enterprise, VPC, and SSO are planned and not required to install.",
     },
     {
       title: "Solution",
@@ -355,13 +356,13 @@ export const marketAnchors = [
 
 export const shipsToday = {
   heading: "What you can run today",
-  body: "v0.1.0 is open source under Apache 2.0. sdf serve listens on localhost and serves a read-only page. Authentication is off by default, so keep the receiver on localhost.",
-  install: "go install github.com/paulpham157/sdf/cmd/sdf@latest",
-  installPin: "go install github.com/paulpham157/sdf/cmd/sdf@v0.1.0",
+  body: "v0.1.0 is open source under Apache 2.0. The receiver listens on localhost. Authentication is off by default, so keep the receiver on localhost.",
+  install: "go install github.com/paulpham157/sdf/cmd/sdf@main",
   releaseUrl: "https://github.com/paulpham157/sdf/releases/tag/v0.1.0",
-  run: ["sdf serve", "sdf summary"],
+  run: ["sdf start", "sdf summary", "sdf stop", "On Windows, run sdf serve."],
   note: {
     command: "go install",
-    after: " builds from source and needs Go 1.26 or newer.",
+    after:
+      " builds from source and needs Go 1.26 or newer. On macOS and Linux, sdf start runs the receiver and sdf stop stops it.",
   },
 } as const;
