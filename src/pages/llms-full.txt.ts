@@ -93,7 +93,6 @@ write(
   "",
   shipsToday.body,
   `Install: ${shipsToday.install}`,
-  `Pin: ${shipsToday.installPin}`,
   `Release: ${shipsToday.releaseUrl}`,
   `Run: ${shipsToday.run.join(", ")}`,
   `${shipsToday.note.command}${shipsToday.note.after}`,
